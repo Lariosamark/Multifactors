@@ -1,5 +1,5 @@
 'use client';
-
+import RequireRole  from '@/components/RequireRole';
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
 import { db } from '@/lib/firebase';
 import {
@@ -163,6 +163,7 @@ export default function ProjectPage() {
   };
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="max-w-4xl mx-auto pt-15 ">
       {/* Header */}
       <div className="bg-gradient-to-r from-slate-50 to-blue-50 border-l-4 border-blue-500 p-6 rounded-lg shadow-sm mb-8">
@@ -351,5 +352,6 @@ export default function ProjectPage() {
         </div>
       </form>
     </div>
+    </RequireRole>
   );
 }

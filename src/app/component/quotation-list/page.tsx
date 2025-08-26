@@ -1,5 +1,5 @@
 'use client';
-
+import RequireRole from '@/components/RequireRole';
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { db } from '@/lib/firebase';
@@ -159,6 +159,7 @@ export default function QuotationListPage() {
     }))
   );
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
    <div className="min-h-screen  p-4 md:p-8 ml-70">
       {/* Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -416,5 +417,6 @@ export default function QuotationListPage() {
           </div>
       )}
       </div>
+      </RequireRole>
   );
 }

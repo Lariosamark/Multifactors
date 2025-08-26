@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase'; // Adjust the path to your Firebase config
+import RequireRole from "@/components/RequireRole";
 
 export default function NavigationButtons() {
   const buttons = [
@@ -168,6 +169,7 @@ export default function NavigationButtons() {
 
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
@@ -339,5 +341,6 @@ export default function NavigationButtons() {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }

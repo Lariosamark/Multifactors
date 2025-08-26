@@ -1,5 +1,5 @@
 'use client';
-
+import RequireRole from '@/components/RequireRole';
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
 import { db } from '@/lib/firebase';
 import {
@@ -277,7 +277,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
 
   return (
     
-    
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="min-h-screen  p-4 md:p-8 ml-70">
       {/* Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -703,5 +703,6 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useRef } from 'react';
 import PrintableQuotation from '@/app/component/PrintableQuotation';
-
+import RequireRole from '@/components/RequireRole';
 type QuotationItem = {
   description: string;
   quantity: number;
@@ -77,6 +77,7 @@ export default function QuotationPreview({ quotation, onBack }: Props) {
   if (!selectedQuotation) return <p>No quotation selected</p>;
 
   return (
+     <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div>
       <div className="mb-4 flex justify-between">
         {onBack && (
@@ -114,5 +115,6 @@ export default function QuotationPreview({ quotation, onBack }: Props) {
         />
       </div>
     </div>
+     </RequireRole>
   );
 }

@@ -6,7 +6,7 @@ import { db, auth } from '@/lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import EditProjectModal from '@/app/component/EditProjectModal/page';
-
+import RequireRole from '@/components/RequireRole';
 interface Project {
   id: string;
   refNo?: string;
@@ -258,6 +258,7 @@ export default function SaveProjectsPage() {
   }
 
   return (
+     <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 ml-70">
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Header Section */}
@@ -757,5 +758,6 @@ export default function SaveProjectsPage() {
         />
       </div>
     </div>
+    </RequireRole>
   );
 }

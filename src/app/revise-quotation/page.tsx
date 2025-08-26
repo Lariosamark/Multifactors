@@ -1,5 +1,5 @@
 'use client';
-
+import RequireRole from '@/components/RequireRole';
 import { useState, useEffect, ChangeEvent, FormEvent, Suspense } from 'react';
 import { db } from '@/lib/firebase';
 import {
@@ -69,7 +69,7 @@ function RevisionQuotationFormInner() {
         setOriginalRefNo(refNo);
 
         if (refNo) {
-          const baseRef = refNo.replace('Q-', 'QR-');
+          const baseRef = refNo.replace('Q-', 'RQ-');
           const qRev = query(
             collection(db, 'quotationRevisions'),
             where('refNumber', '>=', `${baseRef}`),
@@ -77,7 +77,7 @@ function RevisionQuotationFormInner() {
           );
           const snapshot = await getDocs(qRev);
           const nextRevNum = snapshot.size + 1;
-          setRevisionRefNo(`R${baseRef}`);
+          setRevisionRefNo(`${baseRef}`);
         } else {
           setRevisionRefNo('');
         }
@@ -182,6 +182,7 @@ function RevisionQuotationFormInner() {
   }
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-4 md:p-8 ml-70">
       <div className="max-w-5xl mx-auto">
         {/* Header Section */}
@@ -483,6 +484,7 @@ function RevisionQuotationFormInner() {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }
 

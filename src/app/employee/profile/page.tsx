@@ -1,12 +1,13 @@
 "use client";
 
 import { useAuth } from "@/context/AuthContext";
-
+import RequireRole from "@/components/RequireRole";
 export default function ProfilePage() {
   const { profile } = useAuth();
 
   if (!profile) {
     return (
+       
       <div className="min-h-screen bg-white flex items-center justify-center ml-70">
         <div className="bg-gray-100 rounded-2xl p-8 border border-gray-200 shadow-lg">
           <div className="animate-spin w-8 h-8 border-4 border-purple-400 border-t-transparent rounded-full mx-auto mb-4"></div>
@@ -28,6 +29,7 @@ const getRoleColor = (role: Role): string => {
    return colors[role?.toLowerCase()] || "from-gray-500 to-gray-600";
 };
   return (
+    <RequireRole allowedRoles={["user", "employee"]}>
     <div className="min-h-screen bg-white p-6">
       {/* Background decoration */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -168,5 +170,6 @@ const getRoleColor = (role: Role): string => {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }

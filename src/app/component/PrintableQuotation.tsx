@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-
+import RequireRole from '@/components/RequireRole';
 export type QuotationItem = {
   qty?: number;
   description?: string;
@@ -37,6 +37,7 @@ export default function PrintableQuotation({ quotation }: Props) {
   };
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div
       className="text-sm text-black w-[210mm] min-h-[297mm] px-10 py-8 bg-white"
       style={{ fontFamily: 'Arial, sans-serif' }}
@@ -149,5 +150,6 @@ export default function PrintableQuotation({ quotation }: Props) {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }

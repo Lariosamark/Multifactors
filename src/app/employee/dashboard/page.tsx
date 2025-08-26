@@ -1,5 +1,5 @@
 import Link from 'next/link';
-
+import RequireRole from '@/components/RequireRole';
 export default function NavigationButtons() {
   const buttons = [
     {
@@ -23,6 +23,7 @@ export default function NavigationButtons() {
   ];
 
   return (
+    <RequireRole allowedRoles={["user", "employee"]}>
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4">
       <div className="max-w-6xl mx-auto">
         {/* Header Section */}
@@ -97,5 +98,6 @@ export default function NavigationButtons() {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }

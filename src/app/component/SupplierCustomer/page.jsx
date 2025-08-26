@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { db } from '@/lib/firebase';
 import { collection, addDoc, getDocs, serverTimestamp } from 'firebase/firestore';
-
+import RequireRole from '@/components/RequireRole';
 
 export default function AdminSupplierCustomerPage() {
   const [contacts, setContacts] = useState([]);
@@ -80,6 +80,7 @@ export default function AdminSupplierCustomerPage() {
   }, []);
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="p-8 min-h-screen bg-gray-50 ml-70">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-6">
@@ -262,5 +263,6 @@ export default function AdminSupplierCustomerPage() {
         )}
       </div>
     </div>
+    </RequireRole>
   );
 }

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-
+import RequireRole from '@/components/RequireRole';
 interface Project {
   id: string;
   refNo?: string;
@@ -151,6 +151,7 @@ export default function EditProjectModal({
   if (!isOpen) return null;
 
   return (
+    <RequireRole allowedRoles={["user", "admin"]}>
     <div 
       className="fixed inset-0 flex items-center justify-center z-50"
       style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
@@ -419,5 +420,6 @@ export default function EditProjectModal({
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }

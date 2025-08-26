@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import RequireRole from "@/components/RequireRole";
 import { useEffect, useState } from 'react';
 import { db } from '@/lib/firebase';
 import {
@@ -129,6 +130,7 @@ export default function AdminDashboard() {
   );
 
   return (
+    <RequireRole allowedRoles={["admin"]}>
     <div className="flex min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 ml-70">
       <div className="flex-1 flex flex-col">
         <header className="bg-white/80 backdrop-blur-sm shadow-sm border-b border-slate-200 px-6 py-4 flex justify-between items-center">
@@ -219,5 +221,6 @@ export default function AdminDashboard() {
         </main>
       </div>
     </div>
+    </RequireRole>
   );
 }

@@ -60,7 +60,7 @@ function LoginPageInner() {
       }
 
       // Redirect based on role
-      if (userData.role === 'Admin') {
+      if (userData.role === 'admin') {
         router.push('/admin/dashboard');
       } else {
         router.push('/employee/dashboard');

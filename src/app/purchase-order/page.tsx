@@ -1,5 +1,5 @@
 'use client';
-
+import RequireRole from '@/components/RequireRole';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useState, useEffect, Suspense } from 'react';
 import { db } from '@/lib/firebase';
@@ -119,6 +119,7 @@ function PurchaseOrderPage() {
   };
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="max-w-2xl mx-auto ">
       {/* Header */}
       <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500 p-6 rounded-lg mb-8 shadow-sm">
@@ -226,6 +227,7 @@ function PurchaseOrderPage() {
         </div>
       </form>
     </div>
+    </RequireRole>
   );
 }
 

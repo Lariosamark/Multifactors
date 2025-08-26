@@ -4,7 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { db } from '@/lib/firebase';
 import { collection, query, where, getDocs, doc, getDoc } from 'firebase/firestore';
 import { useState, useEffect, Suspense } from 'react';
-
+import RequireRole from '@/components/RequireRole';
 interface Project {
   refNo: string;
   startDate: string;
@@ -106,6 +106,7 @@ function PreviewContent() {
   }
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="bg-gray-200 min-h-screen flex flex-col items-center p-4">
       {/* action buttons */}
       <div className="flex gap-3 mb-4 print:hidden">
@@ -408,6 +409,7 @@ function PreviewContent() {
         </div>
      </form>
     </div>
+    </RequireRole>
   );
 }
 

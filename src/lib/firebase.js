@@ -13,7 +13,7 @@ const firebaseConfig = {
   measurementId: "G-X6N0STXSP2"
 };
 
-// Only initialize if no app exists
+
 export const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);

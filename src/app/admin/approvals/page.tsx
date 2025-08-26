@@ -5,7 +5,7 @@ import { getAuth, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth
 import { collection, getDocs, updateDoc, deleteDoc, doc, DocumentData } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
-
+import RequireRole from "@/components/RequireRole";
 // Define a type for your users
 interface AppUser {
   id: string;
@@ -138,6 +138,7 @@ export default function ManageUsersPage() {
   }
 
   return (
+
     <svg
       className="w-4 h-4"
       fill="none"
@@ -155,6 +156,7 @@ export default function ManageUsersPage() {
   );
 };
 
+
   if (loading) {
     return (
       <div className="min-h-screen  from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center ">
@@ -171,6 +173,7 @@ export default function ManageUsersPage() {
   }
 
   return (
+    <RequireRole allowedRoles={["admin"]}>
     <div className="min-h-screen bg-white p-6 ml-70">
       {/* Background Elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -418,5 +421,6 @@ export default function ManageUsersPage() {
         </div>
       </div>
     </div>
+    </RequireRole>
   );
 }
