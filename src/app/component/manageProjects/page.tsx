@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { fetchLinkedData, LinkedData } from '@/app/utils/fetchLinkedData';
 import { handlePrint } from '@/app/utils/printUtils';
-
+import RequireRole from '@/components/RequireRole';
 export default function ProjectLinkedDataPage() {
   const [linkedData, setLinkedData] = useState<LinkedData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,6 +40,7 @@ export default function ProjectLinkedDataPage() {
 
   if (loading) {
     return (
+      
       <div className="flex items-center justify-center min-h-screen px-4">
         <div className="flex flex-col items-center space-y-4">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -155,6 +156,7 @@ export default function ProjectLinkedDataPage() {
   );
 
   return (
+    <RequireRole allowedRoles={["user", "admin","employee"]}>
     <div className="min-h-screen bg-gray-50 p-3 sm:p-4 md:p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header with Navigation */}
@@ -372,5 +374,6 @@ export default function ProjectLinkedDataPage() {
         )}
       </div>
     </div>
+   </RequireRole>
   );
 }
