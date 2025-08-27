@@ -1,7 +1,10 @@
 'use client';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import PrintableQuotation from '@/app/component/PrintableQuotation';
 import RequireRole from '@/components/RequireRole';
+import { db } from '@/lib/firebase';
+import { doc, getDoc } from 'firebase/firestore';
+
 type QuotationItem = {
   description: string;
   quantity: number;
@@ -11,6 +14,8 @@ type QuotationItem = {
 
 type Quotation = {
   refNo: string;
+  projectId?: string;          // 🔑 link to project doc
+  projectRef?: string;      // 🔑 fetched from project
   date: string;
   name: string;
   position?: string;
@@ -30,8 +35,34 @@ type Props = {
 };
 
 export default function QuotationPreview({ quotation, onBack }: Props) {
-  const [selectedQuotation] = useState<Quotation | null>(quotation as Quotation | null);
+  const [selectedQuotation, setSelectedQuotation] = useState<Quotation | null>(null);
   const printRef = useRef<HTMLDivElement>(null);
+
+  // 🔎 Fetch projectRefNo if quotation has projectId
+ useEffect(() => {
+  const loadQuotation = async () => {
+    if (!quotation) return;
+
+    let projectRef = '';
+    if (quotation.projectId) {
+      try {
+        const projectSnap = await getDoc(doc(db, 'projects', quotation.projectId));
+        if (projectSnap.exists()) {
+          projectRef = projectSnap.data().refNo || '';
+        }
+      } catch (err) {
+        console.error('Error fetching project:', err);
+      }
+    }
+
+      setSelectedQuotation({
+        ...quotation,
+        projectRef, // ✅ merged project ref no
+      } as Quotation);
+    };
+
+    loadQuotation();
+  }, [quotation]);
 
   const handlePrint = () => {
     if (!printRef.current) return;
@@ -77,44 +108,45 @@ export default function QuotationPreview({ quotation, onBack }: Props) {
   if (!selectedQuotation) return <p>No quotation selected</p>;
 
   return (
-     <RequireRole allowedRoles={["user", "admin","employee"]}>
-    <div>
-      <div className="mb-4 flex justify-between">
-        {onBack && (
+    <RequireRole allowedRoles={["user", "admin", "employee"]}>
+      <div>
+        <div className="mb-4 flex justify-between">
+          {onBack && (
+            <button
+              onClick={onBack}
+              className="bg-gray-500 text-white px-4 py-2 rounded"
+            >
+              ← Back
+            </button>
+          )}
           <button
-            onClick={onBack}
-            className="bg-gray-500 text-white px-4 py-2 rounded"
+            onClick={handlePrint}
+            className="bg-blue-600 text-white px-4 py-2 rounded"
           >
-            ← Back
+            🖨 Print
           </button>
-        )}
-        <button
-          onClick={handlePrint}
-          className="bg-blue-600 text-white px-4 py-2 rounded"
-        >
-          🖨 Print
-        </button>
-      </div>
+        </div>
 
-      <div ref={printRef}>
-        <PrintableQuotation
-          quotation={{
-            refNo: selectedQuotation.refNo,
-            date: selectedQuotation.date,
-            name: selectedQuotation.name,
-            position: selectedQuotation.position || '',
-            address: selectedQuotation.address || '',
-            through: selectedQuotation.through || '',
-            subject: selectedQuotation.subject || '',
-            description: selectedQuotation.description || '',
-            items: selectedQuotation.items || [],
-            totalPrice: selectedQuotation.totalPrice,
-            vat: selectedQuotation.vat,
-            grandTotal: selectedQuotation.grandTotal,
-          }}
-        />
+        <div ref={printRef}>
+           <PrintableQuotation
+    quotation={{
+      refNo: selectedQuotation.refNo,
+      projectRefNo: selectedQuotation.projectRef || '',
+      date: selectedQuotation.date,
+      name: selectedQuotation.name,
+      position: selectedQuotation.position || '',
+      address: selectedQuotation.address || '',
+      through: selectedQuotation.through || '',
+      subject: selectedQuotation.subject || '',
+      description: selectedQuotation.description || '',
+      items: selectedQuotation.items || [],
+      totalPrice: selectedQuotation.totalPrice,
+      vat: selectedQuotation.vat,
+      grandTotal: selectedQuotation.grandTotal,
+    }}
+  />
+        </div>
       </div>
-    </div>
-     </RequireRole>
+    </RequireRole>
   );
 }

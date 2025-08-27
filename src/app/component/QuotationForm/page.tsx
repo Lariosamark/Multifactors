@@ -46,6 +46,7 @@ interface FormDataType {
   grandTotal: string;
   date: string;
   projectId?: string;
+ projectRef?: string;
 }
 
 export default function QuotationForm() {
@@ -68,6 +69,7 @@ export default function QuotationForm() {
     vat: '',
     grandTotal: '',
     date: '',
+    projectRef: '',
   });
 
   // Load projects from Firebase
@@ -144,6 +146,7 @@ const handleProjectSelect = (projectId: string) => {
       subject: selectedProject.projectName || '',
       description: selectedProject.description || '',
       projectId: projectId,
+      projectRef: selectedProject.refNo || '',
     }));
     setSelectedProjectId(projectId);
   }
@@ -161,6 +164,7 @@ const handleProjectSelect = (projectId: string) => {
       subject: '',
       description: '',
       projectId: undefined,
+      projectRefNo: '',
     }));
   };
   
@@ -252,6 +256,7 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     refNo,
     createdAt: Timestamp.now(),
     items: useItems ? formData.items : [],
+    projectRefNo: formData.projectRef || null,  
   };
 
   await addDoc(collection(db, 'quotations'), submissionData);
@@ -327,6 +332,17 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
                     </div>
                   </div>
                 </div>
+                  <div className="space-y-2">
+    <label className="block text-sm font-medium text-gray-700">
+      Project Reference No.
+    </label>
+    <input
+      type="text"
+       value={formData.projectRef || ""}
+      readOnly
+      className="w-full px-4 py-3 border border-gray-200 rounded-lg bg-gray-50 text-gray-600 font-mono text-sm"
+    />
+  </div>
                 
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700">Date</label>
