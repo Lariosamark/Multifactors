@@ -10,7 +10,7 @@ import {
   where,
   addDoc,
 } from 'firebase/firestore';
-import QuotationPreview from '@/app/components/QuotationPreview';
+import QuotationPreview from '@/app/component/QuotationPreview';
 
 type QuotationItem = {
   description: string;

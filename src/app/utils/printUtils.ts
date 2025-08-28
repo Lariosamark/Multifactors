@@ -1,4 +1,4 @@
-import { QuotationItem } from "../components/PrintableQuotation";
+import { QuotationItem } from "../component/PrintableQuotation";
 
 export type PrintType = 'project' | 'quotation' | 'purchaseOrder';
 
