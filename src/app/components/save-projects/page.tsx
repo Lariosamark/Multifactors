@@ -5,7 +5,7 @@ import { collection, getDocs, DocumentData, doc, updateDoc, getDoc } from 'fireb
 import { db, auth } from '@/lib/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import EditProjectModal from '@/app/component/EditProjectModal/page';
+import EditProjectModal from '@/app/components/EditProjectModal/page';
 import RequireRole from '@/components/RequireRole';
 interface Project {
   id: string;

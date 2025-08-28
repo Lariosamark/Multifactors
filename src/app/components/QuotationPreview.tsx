@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
-import PrintableQuotation from '@/app/component/PrintableQuotation';
+import PrintableQuotation from '@/app/components/PrintableQuotation';
 import RequireRole from '@/components/RequireRole';
 import { db } from '@/lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
